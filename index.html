@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shree, outdoors</title>
+<meta name="claude:search" content="A calm, lightly playful personal travel blog used as a link-in-bio page for Instagram. Visitors scroll trip stories with swipeable photo galleries and the traveler's own captions, a wildlife strip, a tile map of US states visited, national park stamp badges, a state parks checklist and travel records. It looks like a tidy park field journal in soft greens with a sunny accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: relaxed, warm, a little cheeky; Shree's own captions carry the voice
+   IDEA: a park field journal: trip stories with photo strips, passport stamps, a states tile map
+   PICTURE: Shree's fall-trail photo framed as a pinned print with a stamp
+   COLOUR and TYPE: black ground with a fall-fire blend (yellow -> orange -> red); Fraunces titles, DM Sans body
+   LAYOUT: link-in-bio hero, stats strip, trip stories (newest first), critter cam, map + stamps, state parks, records, about */
+:root{color-scheme:dark;
+ --bg:#0d0a08;--ink:#f7efe6;--card:#17120e;
+ --green:#ff8a1f;--sun:#ffc22e;--red:#e8402c;--sky:#1f1711;
+ --soft:#f7efe6a8;--line:#f7efe61f;--off:#241c16;
+ --fire:linear-gradient(100deg,#ffc22e,#ff7a1a 50%,#e8402c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+h1 em{font-style:normal;background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:clamp(24px,2.6vw,30px)}
+.lede{font-size:18px;max-width:56ch;color:var(--soft);margin:8px 0 0}
+.note{font-size:13px;color:var(--soft)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding:16px max(5vw,16px)}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:24px;text-decoration:none}
+.logo span{color:var(--green)}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 18px}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 0;color:var(--soft)}
+nav .links a:hover{color:var(--green)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hi{font-weight:700;color:var(--green);margin:0 0 8px}
+.links2{display:grid;gap:10px;margin-top:24px;max-width:420px}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:12px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600;transition:transform .15s,border-color .15s}
+.lk:hover{transform:translateX(4px);border-color:var(--green)}
+.lk.main{background:var(--fire);color:#0d0a08;border-color:transparent}
+.lk small{font-weight:400;opacity:.8}
+.print{position:relative;background:#fff;padding:12px 12px 44px;border-radius:6px;box-shadow:0 18px 50px #ff7a1a33;transform:rotate(1.5deg);max-width:440px;justify-self:center}
+.print img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:2px}
+.print p{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font-family:Fraunces,serif;color:#1d2b23}
+.print .stamp{filter:drop-shadow(0 4px 8px #0006);position:absolute;top:-26px;left:-26px;width:96px;transform:rotate(-12deg)}
+.hero-band{background:radial-gradient(60% 80% at 85% 40%,#ff7a1a2e,transparent 70%),radial-gradient(40% 60% at 10% 100%,#e8402c1f,transparent 70%)}
+.mosaic{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(1.1)}
+.mosaic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d0a0800 30%,#0d0a08cc 100%);pointer-events:none}
+.mosaic .cap{position:absolute;left:max(5vw,16px);bottom:clamp(16px,3vw,32px);z-index:1;margin:0}
+.mosaic .cap b{display:block;font-family:Fraunces,serif;font-size:clamp(28px,4vw,48px);line-height:1.05;background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mosaic .cap span{color:var(--ink);font-size:15px}
+.alt{background:var(--card)}
+@media(max-width:700px){.critters{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic{grid-template-columns:repeat(4,minmax(0,1fr))}.mosaic img:nth-child(n+9){display:none}}
+/* stats */
+.stats{background:var(--card);border-block:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px}
+.st b{display:block;font-family:Fraunces,serif;font-size:clamp(32px,4vw,44px);line-height:1.1;background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.st span{font-size:14px;color:var(--soft)}
+/* trip stories */
+.story{padding:28px 0;border-top:1px solid var(--line)}
+.story:first-of-type{border-top:0}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end}
+.when{font-size:14px;font-weight:700;color:var(--green)}
+.quote{font-family:Fraunces,serif;font-weight:600;font-size:clamp(18px,2vw,21px);margin:12px 0 0;max-width:62ch;padding-left:14px;border-left:3px solid;border-image:var(--fire) 1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{background:var(--off);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.sbtns{display:flex;gap:8px}
+.sb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.sb:hover{border-color:var(--green)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 2px 8px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;height:clamp(200px,28vw,280px);aspect-ratio:4/3;scroll-snap-align:start;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--off)}
+.strip button.sq{aspect-ratio:1}.strip button.tall{aspect-ratio:3/4}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.strip button:hover img{transform:scale(1.04)}
+/* critters */
+.years{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.years button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px 'DM Sans',sans-serif;cursor:pointer}
+.years button small{font-weight:600;color:var(--soft);margin-left:4px}
+.years button[aria-selected="true"]{background:var(--fire);color:#1a0f08;border-color:transparent}
+.years button[aria-selected="true"] small{color:#1a0f08}
+.story[hidden]{display:none}
+.critters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.cr{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--off)}
+.cr button{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}
+.cr img{width:100%;height:100%;object-fit:cover}
+.cr figcaption{position:absolute;left:8px;bottom:8px;background:#ffffffeb;color:#1d2b23;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;pointer-events:none}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:24px}
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:620px}
+.tl{aspect-ratio:1;border-radius:6px;background:var(--off);color:var(--soft);font-size:clamp(9px,1.3vw,12px);font-weight:700;display:grid;place-items:center}
+.tl.on{background:var(--fire);color:#0d0a08}
+.legend{display:flex;gap:16px;margin-top:12px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{width:78px;height:78px;transition:transform .2s}
+.badge:hover{transform:rotate(-8deg) scale(1.06)!important}
+/* state parks */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;gap:12px;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--green);font-size:20px;line-height:1}
+details[open] summary::after{content:"\2013"}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px;margin:0;list-style:none}
+.chips li{background:var(--off);border-radius:999px;padding:4px 12px;font-size:14px}
+/* records */
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin-top:22px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.rec .k{font-size:13px;font-weight:700;color:var(--green)}
+.rec .v{font-family:Fraunces,serif;font-size:19px;margin:4px 0 2px}
+.rec .n{font-size:14px;color:var(--soft);white-space:nowrap}
+.compass{width:30px;height:30px;float:right}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.me{aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 45%;width:100%}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 0}
+.now dt{font-weight:700;color:var(--green)}.now dd{margin:0}
+footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+/* lightbox */
+.lb{position:fixed;inset:0;background:#0b120ee6;display:none;align-items:center;justify-content:center;z-index:50;padding:56px 12px 70px}
+.lb.open{display:flex}
+.lb img{max-width:min(92vw,900px);max-height:100%;border-radius:10px;object-fit:contain}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#e8f0ea;margin:0;font-size:15px;padding:0 70px}
+.lbx{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:20px;cursor:pointer}
+.lbx.c{top:10px;right:12px}.lbx.p{left:12px;top:50%}.lbx.n{right:12px;top:50%}
+@media(prefers-reduced-motion:reduce){.lk,.badge,.strip img{transition:none}}
+@media(max-width:860px){.hero,.mapgrid{grid-template-columns:minmax(0,1fr)}.links2{max-width:none}.print{max-width:360px;margin-top:20px}}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}.me{max-width:120px}.badge{width:64px;height:64px}.tiles{gap:3px}.print .stamp{filter:drop-shadow(0 4px 8px #0006);width:70px;left:-10px}.shead{grid-template-columns:minmax(0,1fr)}.sbtns{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+ <a class="logo" href="#top">shree<span>.</span>outdoors</a>
+ <div class="links"><a href="#trips">Trips</a><a href="#critters">Critters</a><a href="#food">Food</a><a href="#map">Map</a><a href="#about">About</a></div>
+</nav>
+
+<header class="band hero-band" id="top" style="padding-top:12px">
+ <div class="wrap hero">
+  <div>
+   <p class="hi">Hey, I'm Shree</p>
+   <h1>Being a traveler, <em>not a tourist.</em></h1>
+   <p class="lede">National parks, wildlife, small-town ice cream and the occasional cave. Chennai is home, the trail is the hobby.</p>
+   <div class="links2">
+    <a class="lk main" href="#trips">Trips <small>22 stories</small></a>
+    <a class="lk" href="#critters">Critter cam <small>bears included</small></a>
+    <a class="lk" href="#map">Where I've been <small>16 states</small></a>
+    <a class="lk" href="https://www.instagram.com/sr.abay/" rel="noopener">Instagram <small>@sr.abay</small></a>
+   </div>
+  </div>
+  <figure class="print" style="margin:0">
+   <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="url(#fg)"/><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc22e"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e8402c"/></linearGradient></defs><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M24 62 L40 40 L50 52 L60 36 L76 62z" fill="#fff"/><text x="50" y="80" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="10" fill="#fff">FALL 2026</text></svg>
+   <img src="img/fall-hike.webp" alt="Shree on a leaf-covered trail lined with orange and yellow fall trees" width="500" height="500">
+   <p>U.P. Michigan, peak leaf season</p>
+  </figure>
+ </div>
+</header>
+
+<section class="band stats" aria-label="Travel stats">
+ <div class="wrap srow">
+  <div class="st"><b>16</b><span>US states + DC</span></div>
+  <div class="st"><b>11</b><span>national parks</span></div>
+  <div class="st"><b>30</b><span>state parks</span></div>
+  <div class="st"><b>14,412 km</b><span>furthest from home</span></div>
+ </div>
+</section>
+
+<section class="band" id="trips">
+ <div class="wrap">
+  <h2>Trips</h2>
+  <p class="lede">Pick a year. Swipe the photos, tap one to see it big.</p>
+  <div class="years" id="years" role="tablist" aria-label="Trips by year"></div>
+  <div id="stories"></div>
+ </div>
+</section>
+
+<div class="mosaic" aria-label="2026 in photos">
+ <img src="img/glacier-lake.webp" alt="" loading="lazy"><img src="img/up-red.webp" alt="" loading="lazy"><img src="img/rmnp-dreamlake.webp" alt="" loading="lazy"><img src="img/mc-dripstone.webp" alt="" loading="lazy"><img src="img/glacier-clouds.webp" alt="" loading="lazy"><img src="img/estes-stanley.webp" alt="" loading="lazy"><img src="img/rmnp-sunset.webp" alt="" loading="lazy"><img src="img/up-yellow.webp" alt="" loading="lazy">
+ <img src="img/stl-view.webp" alt="" loading="lazy"><img src="img/glacier-peak.webp" alt="" loading="lazy"><img src="img/mc-entrance.webp" alt="" loading="lazy"><img src="img/estes-mural.webp" alt="" loading="lazy"><img src="img/rmnp-lake.webp" alt="" loading="lazy"><img src="img/mc-boardwalk.webp" alt="" loading="lazy"><img src="img/estes-icecream.webp" alt="" loading="lazy"><img src="img/stl-courthouse.webp" alt="" loading="lazy">
+ <p class="cap"><b>2026, in 16 frames.</b><span>Five trips, five states, zero regrets.</span></p>
+</div>
+
+<section class="band alt" id="critters">
+ <div class="wrap">
+  <h2>Critter cam</h2>
+  <p class="lede">Everyone who posed for me along the way. The bears did not ask permission.</p>
+  <div class="critters" id="critterGrid"></div>
+ </div>
+</section>
+
+<section class="band" id="food">
+ <div class="wrap">
+  <h2>United by food</h2>
+  <p class="lede">Every trip needs a snack stop. Usually more than one.</p>
+  <div class="critters" id="foodGrid"></div>
+ </div>
+</section>
+
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>Where I've been</h2>
+  <p class="lede">Slowly coloring in the map. The Midwest is basically done.</p>
+  <div class="mapgrid">
+   <div>
+    <div class="tiles" id="tiles" role="img" aria-label="Tile map of US states. Visited: California, Nevada, Montana, Wyoming, Colorado, North Dakota, South Dakota, Minnesota, Wisconsin, Michigan, Illinois, Indiana, Missouri, Kentucky, Virginia, New York and DC."></div>
+    <div class="legend"><span><i style="background:var(--fire)"></i>visited</span><span><i style="background:var(--off)"></i>not yet</span></div>
+   </div>
+   <div>
+    <h3 style="font-size:22px">National park stamps</h3>
+    <p class="note" style="margin:4px 0 14px">11 collected so far.</p>
+    <div class="badges" id="badges"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="parks" style="padding-top:0">
+ <div class="wrap">
+  <h2>State parks checklist</h2>
+  <p class="lede">30 and counting. Minnesota and North Dakota are carrying the team.</p>
+  <div id="parkList"></div>
+ </div>
+</section>
+
+<section class="band alt" id="records">
+ <div class="wrap">
+  <h2>Travel records</h2>
+  <p class="lede">The edges of my map, measured from home in Chennai.</p>
+  <div class="recs" id="recs"></div>
+ </div>
+</section>
+
+<section class="band" id="about" style="padding-top:0">
+ <div class="wrap about">
+  <img class="me" src="img/gateway-arch.webp" alt="Shree with arms wide open under the Gateway Arch" loading="lazy">
+  <div>
+   <h2>About me</h2>
+   <p class="lede" style="margin-bottom:0">I'm Shree, from Chennai, now exploring the US one park at a time. This is where I keep my trips and photos.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <span class="logo">shree<span>.</span>outdoors</span>
+ <a class="lk" href="https://www.instagram.com/sr.abay/" rel="noopener" style="min-height:44px">Say hi on Instagram</a>
+ <span class="note">&copy; 2026 Shree</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <button class="lbx c" id="lbc" aria-label="Close">&times;</button>
+ <button class="lbx p" id="lbp" aria-label="Previous photo">&larr;</button>
+ <img id="lbi" alt="">
+ <button class="lbx n" id="lbn" aria-label="Next photo">&rarr;</button>
+ <p id="lbt"></p>
+</div>
+
+<script>
+{
+const P=(f,a,s='')=>({f:'img/'+f+'.webp',a,s});
+const stories=[
+ {id:"up",y:2026,t:"Upper Peninsula, Michigan",d:"Oct 2026",q:"FALL in the Upper Peninsula of Michigan.",tags:["Leaf peeping","Lake Superior country"],
+  p:[P('fall-hike','Shree on a fall trail','sq'),P('up-yellow','Bright yellow maple trees'),P('up-red','Red maple leaves over a quiet road'),P('up-overlook','Shree at a misty overlook above the lake')]},
+ {id:"glacier",y:2026,t:"Glacier National Park",d:"Sep 2026",q:"The park that makes me want to go off-grid, build a cabin, and never interact with humans again. I belong to the grizzlies now.",tags:["Going-to-the-Sun Road","Logan Pass","So many teddy bears to hug"],
+  p:[P('glacier-sign','Glacier National Park sign'),P('glacier-lake','Lake with a sharp peak behind it'),P('glacier-clouds','Clouds rolling over a long valley lake'),P('glacier-peak','Mountain silhouette over still water'),P('glacier-bears','Three bears on a hillside','sq'),P('glacier-bear','Bear and cub looking at the camera'),P('glacier-bighorn','Bighorn sheep on a rocky trail'),P('glacier-squirrel','Ground squirrel snacking on flowers')]},
+ {id:"colorado",y:2026,t:"Rocky Mountain NP and Estes Park, Colorado",d:"Jul 2026",q:"Up in the Rockies. Elk at 12,000 ft. Being a traveler, not a tourist.",tags:["Bear Lake","Dream Lake","Alpine Visitor Center","Estes Park","Butterfly Pavilion"],
+  p:[P('rmnp-dreamlake','Dream Lake with granite peaks'),P('rmnp-lake','Alpine lake with forested slopes'),P('rmnp-elk','Elk on alpine tundra'),P('rmnp-elk-close','Bull elk with big antlers'),P('rmnp-sunset','Sunset over layered mountain ridges'),P('estes-stanley','The Stanley Hotel with flags out'),P('estes-theatre','Old theatre tower on the Estes Park main street'),P('estes-mural','Hiker and moose mural in Estes Park'),P('estes-icecream','Ice cream cone outside a scoop shop'),P('butterfly','Butterfly with blue sheen','sq'),P('bp-butterfly2','Paper kite butterfly'),P('bp-butterfly3','Orange tiger butterfly')]},
+ {id:"mammoth",y:2026,t:"Mammoth Cave National Park",d:"Jun 2026",q:"Vanta black dark inside caves, but never disappointing. The world's longest cave system.",tags:["Styx Spring trail","Dixon Cave overlook","Historic Entrance","Domes and Dripstones tour"],
+  p:[P('mc-entrance','Historic cave entrance with a waterfall'),P('mc-boardwalk','Wooden boardwalk through green forest'),P('mc-dripstone','Dripstone formations lit in gold'),P('mammoth-cave','Shree in a yellow rain jacket inside the cave')]},
+ {id:"stl",y:2026,t:"Gateway Arch National Park, St. Louis",d:"Jun 2026",q:"Not all who wander end up under a giant arch. But the lucky ones do. An unexpected detour and a lucky tram ride ticket to call it a day.",tags:["Tram to the top","Old Courthouse"],
+  p:[P('gateway-arch','Shree under the Gateway Arch','tall'),P('stl-view','St. Louis from the top of the Arch'),P('stl-courthouse','The Old Courthouse dome')]},
+ {id:"aurora",y:2025,t:"Northern Lights, North Dakota",d:"Oct 2024 and Nov 2025",q:"Flexing my ND perks. Unfiltered and unedited. Blurred pictures, clear-cut memories.",tags:["Aurora borealis", "North Dakota skies"],
+  p:[P('x-aurora-1',"Shree under a pink aurora",'sq'),P('x-aurora-2',"Three friends under the aurora",'sq'),P('x-aurora-3',"Shree with arms up under green aurora",'sq'),P('x-aurora-4',"Green aurora filling the sky",'sq')]},
+ {id:"ys",y:2025,t:"Yellowstone National Park",d:"Sep 2025",q:"Currently auditioning for Man vs. Wild. Some Natgeo level things happening at Yellowstone.",tags:["Grand Prismatic Spring", "Yellowstone Lake", "Grand Canyon of Yellowstone", "Geyser Hill"],
+  p:[P('x-ys-1',"Shree at the Yellowstone National Park sign",'sq'),P('x-ys-2',"Grand Prismatic Spring from above",'sq'),P('x-ys-3',"Lower Falls in the Grand Canyon of Yellowstone",'sq'),P('x-ys-4',"Sunset over Yellowstone Lake",'sq'),P('x-ys-5',"Turquoise hot spring pool",'sq'),P('x-ys-11',"Steaming river through white geyser terraces",'sq'),P('x-ys-6',"Bull elk grazing",'tall'),P('x-ys-7',"Bison crossing the road",'tall'),P('x-ys-8',"Bison in golden grass",'tall'),P('x-ys-9',"Chipmunk on a rock",'tall'),P('x-ys-10',"Night sky full of stars",'sq')]},
+ {id:"gt",y:2025,t:"Grand Teton National Park",d:"Sep 2025",q:"Pictures can't do justice to this beauty.",tags:["Jackson Lake", "Teton Range"],
+  p:[P('x-gt-1',"Shree in front of the Teton peaks",'sq'),P('x-gt-2',"Grand Teton over a calm lake",'sq'),P('x-gt-3',"Mountain range over a wide lake",'sq'),P('x-gt-4',"Shree by a waterfall",'sq')]},
+ {id:"chi",y:2025,t:"Chicago Diaries",d:"Nov 2023 to Aug 2025",q:"Never knew this was in my bucket list. Coffee and Dark Knight.",tags:["Millennium Park", "Shedd Aquarium", "Griffin Museum of Science and Industry", "Riverwalk bridges"],
+  p:[P('x-chi-1',"Shree in front of a CHICAGO coffee-bean wall",'sq'),P('x-chi-2',"Shree reflected in Cloud Gate",'sq'),P('x-chi-3',"LaSalle Street bridge and towers",'sq'),P('x-chi-4',"Chicago River between skyscrapers",'sq'),P('x-chi-5',"Penguin at the Shedd Aquarium",'sq'),P('x-chi-6',"Astronauts and lunar module exhibit",'sq'),P('x-chi-7',"Chicago Theatre sign",'sq'),P('x-chi-8',"The Bean under grey skies",'sq'),P('x-chi-9',"Skyline over a river bridge",'sq'),P('x-chi-10',"Shree with a big statue outside the children\u2019s museum",'sq')]},
+ {id:"sr",y:2025,t:"Starved Rock State Park, Illinois",d:"Jul 2025",q:"",tags:["Canyon trails", "Lover's Leap Overlook"],
+  p:[P('x-sr-1',"Sandstone canyon with a trickling fall",'sq'),P('x-sr-2',"Lover's Leap Overlook sign in the mist",'sq'),P('x-sr-3',"Orange wildflowers",'sq')]},
+ {id:"dunes",y:2025,t:"Indiana Dunes National Park",d:"Jun 2025",q:"Lost in dunes, found in the moment.",tags:["Dune boardwalks", "Lake Michigan swim"],
+  p:[P('x-dunes-1',"Shree at the Indiana Dunes National Park sign",'sq'),P('x-dunes-2',"Shree on top of a sand dune",'sq'),P('x-dunes-3',"Wooden stairs through the forest",'sq'),P('x-dunes-4',"Shree swimming in Lake Michigan",'sq')]},
+ {id:"dakotas",y:2025,t:"Dakotas road trip",d:"May 2025",q:"The long-awaited visit. Crazy destinations for a crazy trip. Commanding silence in a land carved by time.",tags:["Theodore Roosevelt NP", "Badlands NP", "Mt. Rushmore", "Prairie dogs everywhere"],
+  p:[P('x-trnp-1',"Shree at the Theodore Roosevelt National Park sign",'sq'),P('x-trnp-2',"Sunset over the badlands",'sq'),P('x-trnp-3',"Bison in sagebrush",'sq'),P('x-trnp-6',"Little Missouri River valley",'sq'),P('x-trnp-4',"Prairie dog standing guard",'sq'),P('x-trnp-5',"Two prairie dogs",'sq'),P('x-bl-1',"Shree at the Badlands National Park sign",'sq'),P('x-bl-2',"Striped badlands under a grey sky",'sq'),P('x-bl-3',"Eroded badlands ridges",'sq'),P('x-bl-5',"Shree sitting on a badlands ridge",'sq'),P('x-rush-1',"Mount Rushmore",'tall'),P('x-rush-2',"Shree pointing at Mount Rushmore in the clouds",'tall')]},
+ {id:"disney",y:2024,t:"Disneyland, California",d:"2024",q:"Making memories, one magic at a time.",tags:["Sleeping Beauty Castle", "Galaxy's Edge", "Tomorrowland"],
+  p:[P('x-disney-1',"Sleeping Beauty Castle with a horse in front",'sq'),P('x-disney-2',"Disneyland entrance gates",'sq'),P('x-disney-3',"Riverboat at the dock",'sq'),P('x-disney-4',"Starship on the rocks at Galaxy's Edge",'sq'),P('x-disney-5',"Tomorrowland crowds",'sq'),P('x-disney-6',"Disneyland train station sign",'sq')]},
+ {id:"ns",y:2024,t:"North Shore, Minnesota",d:"Oct 2024",q:"It's not the destination. It's the journey and the memories of it. Autumn leaves, maple dreams.",tags:["Aerial Lift Bridge", "Gooseberry Falls", "Tettegouche", "Palisade Head", "Split Rock Lighthouse", "Oberg Mountain", "Black Beach"],
+  p:[P('x-ns-1',"Aerial Lift Bridge in Duluth",'tall'),P('x-ns-2',"Gooseberry Falls with fall colors",'tall'),P('x-ns-3',"Palisade Head cliffs",'tall'),P('x-ns-4',"Split Rock Lighthouse on its cliff",'tall'),P('x-ns-5',"Fall colors around an inland lake",'tall'),P('x-ns-6',"Sunset over Lake Superior rocks",'tall'),P('x-ns-7',"Waves on a cobblestone beach",'tall'),P('x-ns-8',"Red maple leaf held up at Tettegouche",'sq')]},
+ {id:"mnlakes",y:2024,t:"Itasca, Bemidji and Maplewood, Minnesota",d:"Sep 2024",q:"",tags:["Mississippi Headwaters", "Paul Bunyan and Babe", "Lake Bemidji", "Maplewood State Park"],
+  p:[P('x-itasca-1',"Rocks at the Mississippi headwaters",'tall'),P('x-itasca-2',"Trail along the headwaters",'tall'),P('x-itasca-3',"Wooden footbridge in the woods",'tall'),P('x-itasca-4',"White daisies",'tall'),P('x-bem-1',"Bemidji sign by the lake",'sq'),P('x-bem-2',"Paul Bunyan and Babe the Blue Ox statues",'sq'),P('x-bem-3',"Deer with velvet antlers resting",'sq'),P('x-bem-4',"Fawn lying in the grass",'sq'),P('x-bem-5',"Lake Bemidji beach",'sq'),P('x-maple-1',"Lake with lily pads at Maplewood",'sq'),P('x-maple-2',"Prairie trail at Maplewood",'sq'),P('x-maple-4',"Lake view through the trees",'sq')]},
+ {id:"sd24",y:2024,t:"South Dakota Diaries",d:"Aug 2024",q:"",tags:["Split Rock Park", "Devil's Gulch", "Pipestone National Monument", "Falls Park, Sioux Falls"],
+  p:[P('x-sioux-1',"Falls Park in Sioux Falls",'sq'),P('x-sioux-2',"Sioux Falls rushing over red rock",'sq'),P('x-sioux-3',"Bison sculpture",'sq'),P('x-sioux-4',"Duck on a rock",'sq'),P('x-gulch-1',"Devil's Gulch sign",'sq'),P('x-gulch-2',"Creek in a rocky gorge",'sq'),P('x-gulch-4',"Devil's Gulch wooden sign",'sq'),P('x-pipe-1',"Trail through a rock gap at Pipestone",'sq'),P('x-pipe-2',"Creek over pink quartzite",'sq'),P('x-pipe-3',"Purple prairie flowers",'sq'),P('x-splitrock-1',"Horse sculpture looking into the camera",'sq'),P('x-splitrock-2',"Tepee poles against blue sky",'sq'),P('x-splitrock-3',"Morning mist over the river",'sq'),P('x-splitrock-4',"Camping tents by the car",'sq')]},
+ {id:"iceland",y:2024,t:"Icelandic State Park, North Dakota",d:"Aug 2024",q:"Wonders of the North Dakota.",tags:["Gunlogson Nature Preserve", "Pioneer Heritage Center"],
+  p:[P('x-iceland-1',"Golden prairie at sunset",'sq'),P('x-iceland-2',"Grassy trail into the woods",'sq'),P('x-iceland-3',"Old wrecked car in the grass",'sq'),P('x-iceland-4',"Yellow tansy flowers",'sq'),P('x-iceland-5',"Tundra swan display",'sq')]},
+ {id:"bronson",y:2024,t:"Lake Bronson State Park, Minnesota",d:"Jul 2024",q:"",tags:["Dam spillway", "Prairie flowers"],
+  p:[P('x-bronson-1',"Water rushing down the spillway",'sq'),P('x-bronson-2',"Ground squirrel in the grass",'sq'),P('x-bronson-3',"Pink wild rose",'sq'),P('x-bronson-4',"Lake Bronson beach",'sq')]},
+ {id:"la",y:2024,t:"Los Angeles Diaries",d:"May to Jul 2024",q:"Me, California, and beaches... a never ending story. Beaches, the place where the turbulent waves calm the turbulent mind.",tags:["Santa Monica Pier", "Hollywood Walk of Fame", "Manhattan Beach", "Huntington Beach", "Long Beach", "Laguna Beach"],
+  p:[P('x-la-1',"Pacific Park gate on Santa Monica Pier",'sq'),P('x-la-2',"Seagull with the Ferris wheel behind",'sq'),P('x-la-3',"Hollywood sign on the hills",'sq'),P('x-la-4',"A star on the Walk of Fame",'sq'),P('x-la-5',"Under the pier with waves",'sq'),P('x-la-6',"Pier walkway in bright sun",'sq'),P('x-la-7',"Wide sandy beach",'sq'),P('x-la-8',"Pier lights at night",'sq'),P('x-la-9',"Palm trees along a coastal drive",'sq'),P('x-la-10',"Busy summer beach",'sq'),P('x-la-11',"Seagull walking on wet sand",'sq')]},
+ {id:"dc",y:2024,t:"Washington DC Diaries",d:"Feb 2024",q:"",tags:["Washington Monument", "Lincoln Memorial", "Reflecting Pool", "WWII Memorial"],
+  p:[P('x-dc-1',"Washington Monument ringed with flags",'sq'),P('x-dc-2',"Lincoln Memorial lit at night",'sq'),P('x-dc-3',"Reflecting Pool at dusk",'sq'),P('x-dc-4',"Lincoln statue inside the memorial",'sq'),P('x-dc-5',"WWII Memorial pillars",'sq')]},
+ {id:"vegas",y:2024,t:"Vegas Diaries",d:"Jan 2024",q:"",tags:["The Strip at night"],
+  p:[P('x-vegas-1',"Las Vegas skyline at night",'sq'),P('x-vegas-2',"High Roller wheel glowing blue",'sq'),P('x-vegas-3',"Paris Las Vegas balloon sign",'sq'),P('x-vegas-4',"Eiffel Tower replica lit up",'sq'),P('x-vegas-5',"Flamingo neon sign",'sq')]},
+ {id:"nyc",y:2023,t:"New York City",d:"Oct 2023",q:"The New York Times.",tags:["Statue of Liberty", "Brooklyn Bridge", "Times Square", "Lower Manhattan"],
+  p:[P('x-nyc-1',"Statue of Liberty under blue sky",'sq'),P('x-nyc-2',"Brooklyn Bridge from the water",'sq'),P('x-nyc-3',"Times Square billboards",'sq'),P('x-nyc-4',"Lower Manhattan skyline from the ferry",'sq'),P('x-nyc-5',"Domed library on a campus lawn",'sq')]},
+];
+const all=[];
+document.getElementById('stories').innerHTML=stories.map(s=>`<article class="story" id="${s.id}" data-y="${s.y}"><div class="shead"><div><div class="when">${s.d}</div><h3>${s.t}</h3></div><div class="sbtns"><button class="sb" data-s="${s.id}" data-d="-1" aria-label="Previous photos">&larr;</button><button class="sb" data-s="${s.id}" data-d="1" aria-label="Next photos">&rarr;</button></div></div>${s.q?`<p class="quote">${s.q}</p>`:''}<ul class="tags">${s.tags.map(t=>`<li>${t}</li>`).join('')}</ul><div class="strip" id="st-${s.id}" tabindex="0" aria-label="${s.t} photos">${s.p.map(p=>{all.push(p);return `<button class="${p.s}" data-i="${all.length-1}" aria-label="View: ${p.a}"><img src="${p.f}" alt="${p.a}" loading="lazy"></button>`}).join('')}</div></article>`).join('');
+const yrs=[...new Set(stories.map(s=>s.y))];
+const yb=document.getElementById('years');
+yb.innerHTML=yrs.map(y=>`<button role="tab" data-y="${y}">${y} <small>${stories.filter(s=>s.y===y).length}</small></button>`).join('');
+const pick=y=>{yb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.y==y));document.querySelectorAll('.story').forEach(a=>a.hidden=a.dataset.y!=y)};
+yb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.y)});
+pick(yrs[0]);
+document.querySelectorAll('.sb').forEach(b=>b.addEventListener('click',()=>{const st=document.getElementById('st-'+b.dataset.s);st.scrollBy({left:+b.dataset.d*st.clientWidth*.8,behavior:'smooth'})}));
+document.querySelectorAll('.strip').forEach(st=>st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();st.scrollBy({left:(e.key==='ArrowRight'?1:-1)*st.clientWidth*.8,behavior:'smooth'})}}));
+
+const crit=[['glacier-bear','Bear + cub, Glacier'],['x-ys-7','Bison traffic, Yellowstone'],['rmnp-elk-close','Elk, 12,000 ft'],['x-trnp-4','Prairie dog on duty'],['glacier-bighorn','Bighorn sheep'],['x-ys-6','Bull elk, Yellowstone'],['x-chi-5','Penguin, Shedd'],['x-trnp-3','Bison, T. Roosevelt'],['glacier-squirrel','Snack thief'],['x-ys-9','Chipmunk pose'],['x-bem-4','Fawn nap'],['x-sioux-4','Duck, Sioux Falls'],['bp-butterfly2','Paper kite'],['x-la-2','Pier gull'],['bp-butterfly3','Tiger stripes'],['glacier-bears','Bear family']];
+document.getElementById('critterGrid').innerHTML=crit.map(([f,c])=>{all.push(P(f,c));return `<figure class="cr"><button data-i="${all.length-1}" aria-label="View: ${c}"><img src="img/${f}.webp" alt="${c}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`}).join('');
+
+const food=[['x-food-1','Curry night'],['x-food-2','Dumpling soup'],['x-food-6','Ice cream, Yellowstone'],['x-food-7','Pastries, Chicago'],['x-food-5','Deep dish, Chicago'],['x-food-3','Flatbread'],['estes-icecream','Scoop, Estes Park'],['x-food-4','Ice cream cup']];
+document.getElementById('foodGrid').innerHTML=food.map(([f,c])=>{all.push(P(f,c));return `<figure class="cr"><button data-i="${all.length-1}" aria-label="View: ${c}"><img src="img/${f}.webp" alt="${c}" loading="lazy"></button><figcaption>${c}</figcaption></figure>`}).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt');let cur=0;
+const show=i=>{cur=(i+all.length)%all.length;lbi.src=all[cur].f;lbi.alt=all[cur].a;lbt.textContent=all[cur].a};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){show(+b.dataset.i);lb.classList.add('open');document.getElementById('lbc').focus()}});
+document.getElementById('lbc').addEventListener('click',()=>lb.classList.remove('open'));
+document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbn').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+const T=[["AK",0,0],["ME",0,11],["WI",1,6],["VT",1,10],["NH",1,11],["WA",2,1],["ID",2,2],["MT",2,3],["ND",2,4],["MN",2,5],["IL",2,6],["MI",2,7],["NY",2,9],["MA",2,10],["OR",3,1],["NV",3,2],["WY",3,3],["SD",3,4],["IA",3,5],["IN",3,6],["OH",3,7],["PA",3,8],["NJ",3,9],["CT",3,10],["RI",3,11],["CA",4,1],["UT",4,2],["CO",4,3],["NE",4,4],["MO",4,5],["KY",4,6],["WV",4,7],["VA",4,8],["MD",4,9],["DE",4,10],["AZ",5,2],["NM",5,3],["KS",5,4],["AR",5,5],["TN",5,6],["NC",5,7],["SC",5,8],["DC",5,9],["OK",6,4],["LA",6,5],["MS",6,6],["AL",6,7],["GA",6,8],["HI",7,0],["TX",7,4],["FL",7,9]];
+const V=new Set("CA NV MT WY CO ND SD MN WI MI IL IN MO KY VA NY DC".split(" "));
+document.getElementById('tiles').innerHTML=T.map(([s,r,c])=>`<div class="tl${V.has(s)?' on':''}" style="grid-row:${r+1};grid-column:${c+1}">${s}</div>`).join('');
+
+const np=[["BADLANDS","SD"],["GATEWAY ARCH","MO"],["GLACIER","MT"],["GRAND TETON","WY"],["INDIANA DUNES","IN"],["ISLE ROYALE","MI"],["MAMMOTH CAVE","KY"],["ROCKY MTN","CO"],["T. ROOSEVELT","ND"],["VOYAGEURS","MN"],["YELLOWSTONE","WY"]];
+const pal=[["#ffc22e","#2a2010"],["#ff7a1a","#2a1a0e"],["#e8402c","#2a120e"]];
+document.getElementById('badges').innerHTML=np.map(([n,st],i)=>{const [c,b]=pal[i%3];const fs=n.length>11?7:n.length>8?8:9.5;return `<svg class="badge" viewBox="0 0 100 100" role="img" aria-label="${n} stamp" style="transform:rotate(${(i%3-1)*5}deg)"><circle cx="50" cy="50" r="46" fill="${b}" stroke="${c}" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M26 62 L41 42 L50 53 L60 38 L74 62z" fill="${c}"/><text x="50" y="78" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="${fs}" fill="${c}">${n}</text><text x="50" y="31" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="9" fill="${c}">${st}</text></svg>`}).join('');
+
+const sp={
+ "Minnesota":["Buffalo River","Cascade River","Fort Snelling","Glendalough","Gooseberry Falls","Grand Portage","Grand Portage State Forest","Itasca","Lake Bemidji","Lake Bronson","Maplewood","Minneopa","Mississippi Headwaters","Old Mill","Tettegouche"],
+ "North Dakota":["Butte Saint Paul Rec. Area","Fort Ransom","Grahams Island","Icelandic","Lake Metigoshe","Little Metigoshe Rec. Area","Pembina Gorge Rec. Area","Turtle Mountain Rec. Area","Turtle River"],
+ "South Dakota":["Custer","Palisades"],"Illinois":["Starved Rock"],"Indiana":["Indiana Dunes"],"Michigan":["Twin Lakes"],"Wisconsin":["Pattison"]};
+document.getElementById('parkList').innerHTML=Object.entries(sp).map(([s,l],i)=>`<details${i<2?' open':''}><summary><span>${s} <span class="note">· ${l.length}</span></span></summary><ul class="chips">${l.map(p=>`<li>${p}</li>`).join('')}</ul></details>`).join('');
+
+const dir={N:0,S:180,E:90,W:270};
+const recs=[["Northernmost","Pembina County, ND","48.8°N","N"],["Southernmost","Thanjavur, Tamil Nadu","10.8°N","S"],["Easternmost","Chennai, Tamil Nadu","80.3°E","E"],["Westernmost","Santa Monica Pier, CA","118.5°W","W"],["Furthest from home","Hollywood, Los Angeles","14,412 km",null]];
+document.getElementById('recs').innerHTML=recs.map(([k,v,n,d])=>`<div class="rec">${d?`<svg class="compass" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M15 5 L19 17 L15 15 L11 17z" fill="#ff7a1a" transform="rotate(${dir[d]} 15 15)"/></svg>`:''}<div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
